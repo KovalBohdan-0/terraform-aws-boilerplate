@@ -1,0 +1,83 @@
+# terraform.tfvars.example
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to version control
+
+# Project configuration
+aws_region   = "eu-west-3"
+project_name = "myapp"
+environment  = "dev"
+
+# Database configuration
+db_username  = "postgres"
+db_password  = "ChangeMeToSecurePassword123!"  # Min 16 chars / Use env var TF_VAR_db_password in production
+db_name      = "appdb"
+
+# Database sizing (adjust for environment)
+# Dev: t4g.micro, Staging: t4g.small, Prod: t4g.small or larger
+db_instance_class    = "db.t4g.micro"
+db_allocated_storage = 20
+
+# Database protection (enable in production)
+db_deletion_protection = false
+db_skip_final_snapshot = true  # NOT RECOMMENDED for prod - set to false with final_snapshot_identifier
+
+# Redis configuration
+redis_node_type       = "cache.t4g.micro"
+redis_num_cache_nodes = 1  # Use 2+ with replication in production
+
+# AppRunner configuration
+# Update this with your actual ECR image URI
+app_image_uri = "123456789012.dkr.ecr.eu-west-3.amazonaws.com/myapp:latest"
+app_port      = 3000
+
+# AppRunner sizing
+apprunner_cpu    = "1024"  # 256, 512, 1024, 2048, 4096
+apprunner_memory = "2048"  # 512, 1024, 2048, 3072, 4096
+
+# AppRunner deployment
+apprunner_auto_deployments_enabled = false  # Set to true for CD
+
+# Common tags (optional)
+common_tags = {
+  Team       = "Platform"
+  CostCenter = "Engineering"
+  Owner      = "your-name"
+}
+
+# Environment-specific examples (uncomment to use):
+
+# --- DEVELOPMENT ---
+# aws_region               = "eu-west-3"
+# environment              = "dev"
+# db_instance_class        = "db.t4g.micro"
+# redis_node_type          = "cache.t4g.micro"
+# redis_num_cache_nodes    = 1
+# apprunner_cpu            = "1024"
+# apprunner_memory         = "2048"
+# db_skip_final_snapshot   = true
+# db_deletion_protection   = false
+
+# --- STAGING ---
+# aws_region               = "eu-west-3"
+# environment              = "staging"
+# db_instance_class        = "db.t4g.small"
+# redis_node_type          = "cache.t4g.small"
+# redis_num_cache_nodes    = 1
+# apprunner_cpu            = "1024"
+# apprunner_memory         = "2048"
+# db_skip_final_snapshot   = true
+# db_deletion_protection   = false
+# apprunner_auto_deployments_enabled = true
+
+# --- PRODUCTION ---
+# aws_region               = "eu-west-3"
+# environment              = "prod"
+# db_instance_class        = "db.t4g.small"  # or db.t4g.medium, db.r6g.large, etc.
+# db_allocated_storage     = 100
+# redis_node_type          = "cache.t4g.small"
+# redis_num_cache_nodes    = 2  # Enable replication
+# apprunner_cpu            = "2048"
+# apprunner_memory         = "4096"
+# db_skip_final_snapshot   = false
+# db_deletion_protection   = true
+# apprunner_auto_deployments_enabled = true

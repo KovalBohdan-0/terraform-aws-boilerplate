@@ -1,0 +1,26 @@
+# Dockerfile.dev
+# Для локального розробки (docker-compose.yml)
+# Встановлює всі залежності (включаючи dev) for npm run start:dev
+
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Копіюємо package files
+COPY package*.json ./
+
+# Встановлюємо ВСІ залежності (включаючи dev для start:dev та nest)
+RUN npm install
+
+# Копіюємо код
+COPY tsconfig.json ./
+COPY src ./src
+
+EXPOSE 3000
+
+# Health check для локального тестування
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+
+# Запускає в режимі розробки (watch mode)
+CMD ["npm", "run", "start:dev"]

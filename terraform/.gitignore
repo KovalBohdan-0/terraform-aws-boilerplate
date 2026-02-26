@@ -1,0 +1,37 @@
+# Terraform state файли — НІКОЛИ не комітьте!
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Файли зі змінними та паролями (контролюються на рівні gitignore)
+terraform.tfvars
+*.auto.tfvars
+.terraform.tfvars
+
+# Terraform директорії та файли
+.terraform/
+.terraform.lock.hcl
+**/.terraform/
+**/.terraform.lock.hcl
+
+# Plan файли (виводи terraform plan)
+*.tfplan
+*.tfplan.json
+
+# Логи
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Vim
+.swp
+.swo
+*~
+
+# IDE
+.vscode
+.idea
+*.swp

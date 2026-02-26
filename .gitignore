@@ -1,0 +1,45 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node.js
+app/node_modules/
+app/dist/
+npm-debug.log
+yarn-error.log
+
+# Terraform
+.terraform/
+**/.terraform/
+*.terraform.lock.hcl
+**/*.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfstate.backup
+terraform.tfvars
+**/terraform.tfvars
+*.auto.tfvars
+**/*.auto.tfvars
+*.tfplan
+**/*.tfplan
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.tfvars.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.log

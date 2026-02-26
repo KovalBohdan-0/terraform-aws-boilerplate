@@ -1,0 +1,28 @@
+{
+  "AWS": {
+    "Region": "eu-west-3",
+    "AccountId": null
+  },
+  "Project": {
+    "Name": "myapp",
+    "ImageName": "terraform-test-app"
+  },
+  "Database": {
+    "Username": "postgres",
+    "Password": null
+  },
+  "Docker": {
+    "Dockerfile": "Dockerfile",
+    "BuildContext": "./app"
+  },
+  "Terraform": {
+    "ConfigDir": "./terraform",
+    "VarsFileName": "terraform.tfvars",
+    "Environment": "dev"
+  },
+  "Deployment": {
+    "WaitForAppRunner": true,
+    "WaitTimeoutSeconds": 60,
+    "ShowDebugOutput": false
+  }
+}

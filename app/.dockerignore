@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+dist
+.git
+.gitignore
+.env
+.env.local
+terraform*
+*.tf
+*.tfvars
+*.tfstate*
+.terraform/
+.terraform.lock.hcl
+.vscode
+.idea
+*.log
+.DS_Store
